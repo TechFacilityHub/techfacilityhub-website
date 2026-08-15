@@ -1,10 +1,12 @@
 import Layout from "@/components/layout/Layout";
 import HeroSection from "@/components/home/HeroSection";
+import HomepageSpotlightSection from "@/components/home/HomepageSpotlightSection";
 import ProblemsAndIndustriesSection from "@/components/home/ProblemsAndIndustriesSection";
 import FeaturesSection from "@/components/home/FeaturesSection";
 import IndustryUseCasesSection from "@/components/home/IndustryUseCasesSection";
 import WhyChooseSection from "@/components/home/WhyChooseSection";
 import TrustSection from "@/components/home/TrustSection";
+import PartnersSection from "@/components/home/PartnersSection";
 import TeamSection from "@/components/home/TeamSection";
 import FAQSection from "@/components/home/FAQSection";
 import TestimonialsSection from "@/components/home/TestimonialsSection";
@@ -15,6 +17,9 @@ const Index = () => {
     <Layout>
       {/* 1. Hero Section - Clear headline, subheadline, CTA */}
       <HeroSection />
+
+      {/* 1.5 Homepage Spotlight */}
+      <HomepageSpotlightSection />
       
       {/* 2. Who Is This For + Problems We Solve + Solution Overview */}
       <ProblemsAndIndustriesSection />
@@ -30,6 +35,9 @@ const Index = () => {
       
       {/* 6. Trust Signals */}
       <TrustSection />
+
+      {/* 6.5 Platform Strength Strip */}
+      <PartnersSection />
       
       {/* 7. Meet The Founders */}
       <TeamSection />

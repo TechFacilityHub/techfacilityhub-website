@@ -13,16 +13,9 @@ const TeamSection = () => {
       linkedin: "https://www.linkedin.com/in/godugu-venkatesh-b06a16362/",
       skills: ["Strategic Leadership", "Business Development", "Facility Operations"],
     },
-    {
-      name: "Channu Praveen Kumar",
-      role: "Co-Founder & CTO",
-      title: "Co-Founder & CTO",
-      description: "Full-stack architect with hands-on experience building scalable enterprise platforms. Leads the technical vision and development of TechFacilityHub's core platform, ensuring robust, secure, and high-performance solutions for complex facility management needs.",
-      image: "/praveen.jpeg",
-      linkedin: "https://www.linkedin.com/in/praveen-kumar2001/",
-      skills: ["System Architecture", "Full-Stack Development", "Cloud Infrastructure"],
-    },
   ];
+
+  const isSingleTeamMember = team.length === 1;
 
   return (
     <section className="py-20 lg:py-28 bg-gradient-to-b from-white to-gray-50/50" ref={sectionRef}>
@@ -40,11 +33,11 @@ const TeamSection = () => {
           </p>
         </div>
 
-        <div className="grid md:grid-cols-2 gap-8 lg:gap-12 max-w-5xl mx-auto">
+        <div className={`${isSingleTeamMember ? 'flex justify-center' : 'grid md:grid-cols-2'} gap-8 lg:gap-12 max-w-5xl mx-auto justify-items-center`}>
           {team.map((member, index) => (
             <div
               key={index}
-              className={`group bg-white rounded-3xl p-8 lg:p-10 border border-border/50 hover:border-primary/30 hover:shadow-2xl transition-all duration-500 ${
+              className={`group w-full max-w-xl bg-white rounded-3xl p-8 lg:p-10 border border-border/50 hover:border-primary/30 hover:shadow-2xl transition-all duration-500 ${
                 isVisible ? `scroll-blur-in stagger-${index + 1}` : 'scroll-hidden'
               }`}
             >
@@ -99,7 +92,7 @@ const TeamSection = () => {
 
         {/* Company Values */}
         <div className={`mt-16 max-w-4xl mx-auto ${isVisible ? 'scroll-fade-up' : 'scroll-hidden'}`}>
-          <div className="bg-gradient-to-r from-primary/5 via-purple-500/5 to-primary/5 rounded-2xl p-8 lg:p-10 border border-primary/10">
+          <div className="bg-gradient-to-r from-primary/5 via-accent/10 to-primary/5 rounded-2xl p-8 lg:p-10 border border-primary/10">
             <div className="text-center mb-8">
               <h3 className="font-display text-xl lg:text-2xl font-bold text-foreground mb-2">
                 Our Mission

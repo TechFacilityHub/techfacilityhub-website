@@ -14,17 +14,17 @@ const HeroSection = () => {
     <section className="relative min-h-screen overflow-hidden pt-20 lg:pt-24">
       {/* Animated Background */}
       <div className="absolute inset-0">
-        <div className="absolute inset-0 bg-gradient-to-br from-[#e8dff5] via-[#f5f0ff] to-white" />
+        <div className="absolute inset-0 bg-gradient-to-br from-[#eaf4ff] via-[#f6fbff] to-[#f7fcf2]" />
         
         <div 
-          className={`absolute -left-32 top-0 w-[600px] h-[600px] bg-gradient-to-br from-[#c4b5fd] via-[#ddd6fe] to-transparent rounded-full blur-3xl transition-all duration-1000 ${
+          className={`absolute -left-32 top-0 w-[600px] h-[600px] bg-gradient-to-br from-[#93c5fd]/50 via-[#bfdbfe]/35 to-transparent rounded-full blur-3xl transition-all duration-1000 ${
             isLoaded ? 'opacity-60 scale-100' : 'opacity-0 scale-75'
           }`}
           style={{ animation: isLoaded ? 'blob-float 8s ease-in-out infinite' : 'none' }}
         />
         
         <div 
-          className={`absolute right-0 top-1/3 w-[400px] h-[400px] bg-gradient-to-bl from-[#ddd6fe]/40 to-transparent rounded-full blur-3xl transition-all duration-1000 delay-300 ${
+          className={`absolute right-0 top-1/3 w-[400px] h-[400px] bg-gradient-to-bl from-[#bbf7d0]/45 to-transparent rounded-full blur-3xl transition-all duration-1000 delay-300 ${
             isLoaded ? 'opacity-40 scale-100' : 'opacity-0 scale-75'
           }`}
           style={{ animation: isLoaded ? 'blob-float-reverse 10s ease-in-out infinite' : 'none' }}
@@ -34,7 +34,7 @@ const HeroSection = () => {
           {[...Array(6)].map((_, i) => (
             <div
               key={i}
-              className="absolute w-2 h-2 bg-violet-300/30 rounded-full"
+              className={`absolute w-2 h-2 rounded-full ${i % 2 === 0 ? 'bg-primary/25' : 'bg-accent/25'}`}
               style={{
                 left: `${15 + i * 15}%`,
                 top: `${20 + (i % 3) * 25}%`,
@@ -82,7 +82,7 @@ const HeroSection = () => {
                 { icon: Smartphone, text: "Fast Setup & Scalable" },
               ].map((item, i) => (
                 <div key={i} className="flex items-center gap-2 text-xs sm:text-sm text-muted-foreground">
-                  <item.icon className="w-4 h-4 text-violet-500" />
+                  <item.icon className="w-4 h-4 text-primary" />
                   <span>{item.text}</span>
                 </div>
               ))}
@@ -90,7 +90,7 @@ const HeroSection = () => {
 
             {/* Micro-Tagline */}
             <p 
-              className={`text-sm font-medium text-violet-600 mb-4 transition-all duration-700 delay-350 ${
+              className={`text-sm font-medium text-accent mb-4 transition-all duration-700 delay-350 ${
                 isLoaded ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8'
               }`}
             >
@@ -107,22 +107,22 @@ const HeroSection = () => {
                 <Button 
                   variant="default" 
                   size="lg" 
-                  className="rounded-full px-8 h-14 text-base font-semibold shadow-lg hover:shadow-2xl transition-all duration-300 hover:scale-105 hover:-translate-y-1 bg-[#1e1b4b] hover:bg-[#312e81] group relative overflow-hidden"
+                  className="rounded-full px-8 h-14 text-base font-semibold shadow-lg hover:shadow-2xl transition-all duration-300 hover:scale-105 hover:-translate-y-1 bg-primary hover:bg-primary/90 group relative overflow-hidden"
                 >
                   <span className="relative z-10 flex items-center gap-2">
                     Book Free Demo
                     <ArrowRight className="w-5 h-5 group-hover:translate-x-1 transition-transform" />
                   </span>
-                  <div className="absolute inset-0 bg-gradient-to-r from-violet-600 to-purple-600 opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
+                  <div className="absolute inset-0 bg-gradient-to-r from-primary to-accent opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
                 </Button>
               </Link>
               <Link to="/contact">
                 <Button 
                   variant="outline" 
                   size="lg" 
-                  className="rounded-full px-7 h-14 text-base font-semibold border border-gray-300 bg-white hover:bg-gray-50 transition-all duration-300 group text-foreground hover:border-violet-300 hover:shadow-lg"
+                  className="rounded-full px-7 h-14 text-base font-semibold border border-gray-300 bg-white hover:bg-gray-50 transition-all duration-300 group text-foreground hover:border-primary/40 hover:shadow-lg"
                 >
-                  <Play className="w-4 h-4 mr-2 group-hover:scale-125 group-hover:text-violet-600 transition-all duration-300" />
+                  <Play className="w-4 h-4 mr-2 group-hover:scale-125 group-hover:text-primary transition-all duration-300" />
                   Start Free Trial
                 </Button>
               </Link>
@@ -135,9 +135,9 @@ const HeroSection = () => {
               isLoaded ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-16'
             }`}
           >
-            <div className="absolute inset-0 bg-gradient-to-t from-violet-500/10 via-transparent to-transparent blur-3xl -z-10" />
+            <div className="absolute inset-0 bg-gradient-to-t from-primary/15 via-transparent to-transparent blur-3xl -z-10" />
             
-            <div className="bg-white rounded-2xl shadow-2xl border border-gray-100 p-4 sm:p-6 mx-auto max-w-5xl hover:shadow-[0_25px_60px_-15px_rgba(139,92,246,0.2)] transition-shadow duration-500 group">
+            <div className="bg-white rounded-2xl shadow-2xl border border-gray-100 p-4 sm:p-6 mx-auto max-w-5xl hover:shadow-[0_25px_60px_-15px_rgba(61,127,196,0.24)] transition-shadow duration-500 group">
               {/* Dashboard Header */}
               <div className="flex items-center justify-between mb-4 pb-3 border-b border-gray-100">
                 <div className="flex items-center gap-3">
@@ -148,12 +148,12 @@ const HeroSection = () => {
                   </div>
                 </div>
                 <div className="flex items-center gap-2 sm:gap-3">
-                  <button className="flex items-center gap-1 text-sm text-gray-600 hover:text-violet-600 transition-colors">
+                  <button className="flex items-center gap-1 text-sm text-gray-600 hover:text-primary transition-colors">
                     <Grid3X3 className="w-4 h-4" />
                     <span className="hidden sm:inline">Integrate</span>
                   </button>
                   <div className="flex -space-x-2">
-                    <div className="w-7 h-7 rounded-full bg-violet-200 border-2 border-white hover:scale-110 transition-transform cursor-pointer"></div>
+                    <div className="w-7 h-7 rounded-full bg-primary/20 border-2 border-white hover:scale-110 transition-transform cursor-pointer"></div>
                     <div className="w-7 h-7 rounded-full bg-blue-200 border-2 border-white hover:scale-110 transition-transform cursor-pointer"></div>
                   </div>
                 </div>
@@ -167,10 +167,10 @@ const HeroSection = () => {
                     <p className="text-xs text-gray-400">Real-time operations overview</p>
                   </div>
                   <div className="flex items-center gap-2">
-                    <button className="hidden sm:flex items-center gap-2 px-3 py-1.5 rounded-lg border border-gray-200 text-xs font-medium hover:bg-gray-50 hover:border-violet-200 transition-all">
+                    <button className="hidden sm:flex items-center gap-2 px-3 py-1.5 rounded-lg border border-gray-200 text-xs font-medium hover:bg-gray-50 hover:border-primary/30 transition-all">
                       Export Report
                     </button>
-                    <button className="flex items-center gap-1 px-3 py-1.5 rounded-lg bg-[#1e1b4b] text-white text-xs font-medium hover:bg-[#312e81] transition-colors hover:shadow-lg">
+                    <button className="flex items-center gap-1 px-3 py-1.5 rounded-lg bg-primary text-white text-xs font-medium hover:bg-primary/90 transition-colors hover:shadow-lg">
                       + New Ticket
                     </button>
                   </div>
@@ -181,16 +181,16 @@ const HeroSection = () => {
                   <button className="flex items-center gap-1 text-foreground font-medium border-b-2 border-foreground pb-2 -mb-2 whitespace-nowrap">
                     <Grid3X3 className="w-3 h-3" /> Overview
                   </button>
-                  <button className="flex items-center gap-1 hover:text-violet-600 transition-colors whitespace-nowrap">
+                  <button className="flex items-center gap-1 hover:text-primary transition-colors whitespace-nowrap">
                     <List className="w-3 h-3" /> Tickets
                   </button>
-                  <button className="flex items-center gap-1 hover:text-violet-600 transition-colors whitespace-nowrap">
+                  <button className="flex items-center gap-1 hover:text-primary transition-colors whitespace-nowrap">
                     <Grid3X3 className="w-3 h-3" /> Assets
                   </button>
-                  <button className="flex items-center gap-1 hover:text-violet-600 transition-colors whitespace-nowrap">
+                  <button className="flex items-center gap-1 hover:text-primary transition-colors whitespace-nowrap">
                     <Calendar className="w-3 h-3" /> Housekeeping
                   </button>
-                  <button className="flex items-center gap-1 hover:text-violet-600 transition-colors whitespace-nowrap">
+                  <button className="flex items-center gap-1 hover:text-primary transition-colors whitespace-nowrap">
                     <Users className="w-3 h-3" /> Vendors
                   </button>
                 </div>
@@ -199,7 +199,7 @@ const HeroSection = () => {
               {/* Stats Row */}
               <div className="grid grid-cols-2 md:grid-cols-4 gap-3 mb-4">
                 {[
-                  { label: "Open Tickets", value: "24", change: "-15%", period: "vs last week", color: "text-violet-600", dotColor: "bg-violet-500" },
+                  { label: "Open Tickets", value: "24", change: "-15%", period: "vs last week", color: "text-primary", dotColor: "bg-primary" },
                   { label: "Assets Tracked", value: "156", change: "+8%", period: "total active", color: "text-blue-600", dotColor: "bg-blue-500" },
                   { label: "Tasks Today", value: "38", change: "+12%", period: "housekeeping", color: "text-amber-600", dotColor: "bg-amber-500", highlight: true },
                   { label: "SLA Compliance", value: "94%", change: "+5%", period: "this month", color: "text-emerald-600", dotColor: "bg-emerald-500" },
@@ -207,7 +207,7 @@ const HeroSection = () => {
                   <div 
                     key={i} 
                     className={`rounded-xl p-3 border transition-all duration-300 hover:scale-[1.02] hover:shadow-md cursor-pointer ${
-                      stat.highlight ? 'bg-amber-50 border-amber-100 hover:border-amber-200' : 'bg-white border-gray-100 hover:border-violet-200'
+                      stat.highlight ? 'bg-amber-50 border-amber-100 hover:border-amber-200' : 'bg-white border-gray-100 hover:border-primary/30'
                     }`}
                     style={{
                       animation: isLoaded ? `fade-in-up 0.5s ease-out ${600 + i * 100}ms forwards` : 'none',
@@ -238,7 +238,7 @@ const HeroSection = () => {
                   }}
                 >
                   <div className="flex items-center gap-2 mb-1">
-                    <span className="w-2 h-2 rounded-full bg-violet-500"></span>
+                    <span className="w-2 h-2 rounded-full bg-primary"></span>
                     <span className="text-xs font-semibold text-foreground">Ticket Resolution Time</span>
                   </div>
                   <div className="text-xl font-bold text-foreground mb-3">
@@ -249,7 +249,7 @@ const HeroSection = () => {
                     {[40, 65, 45, 80, 55, 70, 50, 85, 60, 75, 90].map((h, i) => (
                       <div 
                         key={i} 
-                        className="flex-1 bg-gradient-to-t from-violet-500 to-violet-400 rounded-t transition-all duration-500 hover:from-violet-600 cursor-pointer"
+                        className="flex-1 bg-gradient-to-t from-primary to-accent rounded-t transition-all duration-500 hover:from-primary/90 cursor-pointer"
                         style={{ 
                           height: `${h}%`,
                           animation: isLoaded ? `bar-grow 0.6s ease-out ${900 + i * 50}ms forwards` : 'none',
@@ -270,14 +270,14 @@ const HeroSection = () => {
                   }}
                 >
                   <div className="flex items-center gap-2 mb-3">
-                    <span className="w-2 h-2 rounded-full bg-violet-500"></span>
+                    <span className="w-2 h-2 rounded-full bg-primary"></span>
                     <span className="text-xs font-semibold text-foreground">Assets by Department</span>
                   </div>
                   <div className="relative w-32 h-32 mx-auto group">
                     <svg className="w-full h-full transform -rotate-90" viewBox="0 0 100 100">
                       <circle cx="50" cy="50" r="40" fill="none" stroke="#f3f4f6" strokeWidth="12" />
                       <circle 
-                        cx="50" cy="50" r="40" fill="none" stroke="#8b5cf6" strokeWidth="12" 
+                        cx="50" cy="50" r="40" fill="none" stroke="#3d7fc4" strokeWidth="12" 
                         strokeDasharray="75 176" strokeLinecap="round"
                         style={{
                           animation: isLoaded ? 'donut-fill 1s ease-out 1000ms forwards' : 'none',
@@ -285,7 +285,7 @@ const HeroSection = () => {
                         }}
                       />
                       <circle 
-                        cx="50" cy="50" r="40" fill="none" stroke="#c4b5fd" strokeWidth="12" 
+                        cx="50" cy="50" r="40" fill="none" stroke="#7cc44b" strokeWidth="12" 
                         strokeDasharray="50 201" strokeDashoffset="-75" strokeLinecap="round"
                         style={{
                           animation: isLoaded ? 'donut-fill-2 1s ease-out 1100ms forwards' : 'none',
@@ -293,7 +293,7 @@ const HeroSection = () => {
                         }}
                       />
                       <circle 
-                        cx="50" cy="50" r="40" fill="none" stroke="#ede9fe" strokeWidth="12" 
+                        cx="50" cy="50" r="40" fill="none" stroke="#d9efc9" strokeWidth="12" 
                         strokeDasharray="35 216" strokeDashoffset="-125" strokeLinecap="round"
                         style={{
                           animation: isLoaded ? 'donut-fill-3 1s ease-out 1200ms forwards' : 'none',
@@ -307,9 +307,9 @@ const HeroSection = () => {
                     </div>
                   </div>
                   <div className="flex justify-center gap-3 mt-3 text-[10px]">
-                    <div className="flex items-center gap-1"><span className="w-2 h-2 rounded-full bg-violet-500"></span> ICU</div>
-                    <div className="flex items-center gap-1"><span className="w-2 h-2 rounded-full bg-violet-300"></span> OT</div>
-                    <div className="flex items-center gap-1"><span className="w-2 h-2 rounded-full bg-violet-100"></span> Other</div>
+                    <div className="flex items-center gap-1"><span className="w-2 h-2 rounded-full bg-primary"></span> ICU</div>
+                    <div className="flex items-center gap-1"><span className="w-2 h-2 rounded-full bg-accent"></span> OT</div>
+                    <div className="flex items-center gap-1"><span className="w-2 h-2 rounded-full bg-lime-200"></span> Other</div>
                   </div>
                 </div>
 
@@ -322,7 +322,7 @@ const HeroSection = () => {
                   }}
                 >
                   <div className="flex items-center gap-2 mb-3">
-                    <span className="w-2 h-2 rounded-full bg-violet-500 animate-pulse"></span>
+                    <span className="w-2 h-2 rounded-full bg-primary animate-pulse"></span>
                     <span className="text-xs font-semibold text-foreground">Recent Activity</span>
                   </div>
                   <div className="space-y-2.5">
@@ -342,7 +342,7 @@ const HeroSection = () => {
                         }}
                       >
                         <span className={`w-1.5 h-1.5 rounded-full ${item.dot} group-hover:scale-150 transition-transform`}></span>
-                        <span className="text-foreground flex-1 truncate group-hover:text-violet-600 transition-colors">{item.name}</span>
+                        <span className="text-foreground flex-1 truncate group-hover:text-primary transition-colors">{item.name}</span>
                         <span className={`text-[10px] ${item.tagColor}`}>{item.tag}</span>
                       </div>
                     ))}
@@ -353,11 +353,11 @@ const HeroSection = () => {
 
             {/* Floating elements */}
             <div 
-              className="absolute -left-4 top-1/4 w-20 h-20 bg-violet-200/30 rounded-2xl blur-xl"
+              className="absolute -left-4 top-1/4 w-20 h-20 bg-primary/20 rounded-2xl blur-xl"
               style={{ animation: 'float-slow 6s ease-in-out infinite' }}
             />
             <div 
-              className="absolute -right-4 top-1/3 w-16 h-16 bg-purple-200/30 rounded-full blur-xl"
+              className="absolute -right-4 top-1/3 w-16 h-16 bg-accent/30 rounded-full blur-xl"
               style={{ animation: 'float-slow 8s ease-in-out infinite 1s' }}
             />
           </div>

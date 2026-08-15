@@ -7,44 +7,48 @@
 @layer base {
   :root {
     --background: 0 0% 100%;
-    --foreground: 240 10% 10%;
+    --foreground: 224 44% 15%;
 
     --card: 0 0% 100%;
-    --card-foreground: 240 10% 10%;
+    --card-foreground: 224 44% 15%;
 
     --popover: 0 0% 100%;
-    --popover-foreground: 240 10% 10%;
+    --popover-foreground: 224 44% 15%;
 
-    --primary: 262 83% 58%;
+    --primary: 211 53% 50%;
     --primary-foreground: 0 0% 100%;
 
-    --secondary: 260 20% 96%;
-    --secondary-foreground: 240 10% 10%;
+    --secondary: 210 33% 96%;
+    --secondary-foreground: 224 44% 15%;
 
-    --muted: 260 10% 95%;
-    --muted-foreground: 240 5% 46%;
+    --muted: 210 24% 95%;
+    --muted-foreground: 220 12% 42%;
 
-    --accent: 262 83% 58%;
-    --accent-foreground: 0 0% 100%;
+    --accent: 96 51% 53%;
+    --accent-foreground: 224 44% 15%;
 
     --destructive: 0 84% 60%;
     --destructive-foreground: 0 0% 100%;
 
-    --border: 260 10% 92%;
-    --input: 260 10% 92%;
-    --ring: 262 83% 58%;
+    --border: 210 20% 88%;
+    --input: 210 20% 88%;
+    --ring: 211 53% 50%;
 
     --radius: 0.75rem;
 
     /* Custom tokens */
-    --gradient-primary: linear-gradient(135deg, hsl(262 83% 58%) 0%, hsl(280 70% 50%) 100%);
-    --gradient-hero: linear-gradient(180deg, hsl(0 0% 100%) 0%, hsl(260 20% 98%) 100%);
+    --brand-blue: 211 53% 50%;
+    --brand-blue-deep: 224 61% 33%;
+    --brand-green: 96 51% 53%;
+    --brand-green-deep: 116 38% 43%;
+    --gradient-primary: linear-gradient(135deg, hsl(var(--brand-blue-deep)) 0%, hsl(var(--brand-blue)) 55%, hsl(var(--brand-green)) 100%);
+    --gradient-hero: linear-gradient(180deg, hsl(0 0% 100%) 0%, hsl(210 45% 98%) 55%, hsl(100 40% 97%) 100%);
     
     --shadow-sm: 0 1px 2px 0 hsl(240 10% 10% / 0.03);
     --shadow-md: 0 4px 6px -1px hsl(240 10% 10% / 0.05), 0 2px 4px -2px hsl(240 10% 10% / 0.03);
     --shadow-lg: 0 10px 15px -3px hsl(240 10% 10% / 0.06), 0 4px 6px -4px hsl(240 10% 10% / 0.04);
     --shadow-xl: 0 20px 25px -5px hsl(240 10% 10% / 0.08), 0 8px 10px -6px hsl(240 10% 10% / 0.06);
-    --shadow-2xl: 0 25px 50px -12px hsl(262 83% 58% / 0.15);
+    --shadow-2xl: 0 25px 50px -12px hsl(var(--brand-blue) / 0.15);
 
     --sidebar-background: 0 0% 98%;
     --sidebar-foreground: 240 5.3% 26.1%;
@@ -57,33 +61,33 @@
   }
 
   .dark {
-    --background: 240 10% 6%;
+    --background: 224 40% 8%;
     --foreground: 0 0% 98%;
 
-    --card: 240 10% 8%;
+    --card: 224 38% 10%;
     --card-foreground: 0 0% 98%;
 
-    --popover: 240 10% 8%;
+    --popover: 224 38% 10%;
     --popover-foreground: 0 0% 98%;
 
-    --primary: 262 83% 65%;
-    --primary-foreground: 240 10% 6%;
+    --primary: 211 63% 62%;
+    --primary-foreground: 224 40% 12%;
 
-    --secondary: 240 10% 12%;
+    --secondary: 224 22% 16%;
     --secondary-foreground: 0 0% 98%;
 
-    --muted: 240 10% 15%;
-    --muted-foreground: 240 5% 60%;
+    --muted: 224 20% 18%;
+    --muted-foreground: 220 10% 66%;
 
-    --accent: 262 83% 65%;
-    --accent-foreground: 240 10% 6%;
+    --accent: 96 48% 58%;
+    --accent-foreground: 224 40% 12%;
 
     --destructive: 0 62% 50%;
     --destructive-foreground: 0 0% 100%;
 
-    --border: 240 10% 18%;
-    --input: 240 10% 18%;
-    --ring: 262 83% 65%;
+    --border: 224 18% 24%;
+    --input: 224 18% 24%;
+    --ring: 211 63% 62%;
   }
 }
 
@@ -272,10 +276,10 @@
 
 @keyframes glow-pulse {
   0%, 100% {
-    box-shadow: 0 0 20px hsl(262 83% 58% / 0.3);
+    box-shadow: 0 0 20px hsl(var(--brand-blue) / 0.3);
   }
   50% {
-    box-shadow: 0 0 40px hsl(262 83% 58% / 0.5);
+    box-shadow: 0 0 40px hsl(var(--brand-blue) / 0.5);
   }
 }
 
@@ -502,7 +506,7 @@
 
 /* Gradient Text */
 .gradient-text {
-  background: linear-gradient(135deg, hsl(262 83% 58%) 0%, hsl(280 70% 50%) 100%);
+  background: var(--gradient-primary);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
   background-clip: text;
@@ -514,16 +518,16 @@
 }
 
 ::-webkit-scrollbar-track {
-  background: hsl(260 20% 96%);
+  background: hsl(var(--secondary));
 }
 
 ::-webkit-scrollbar-thumb {
-  background: hsl(262 83% 58% / 0.3);
+  background: hsl(var(--brand-blue) / 0.3);
   border-radius: 4px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: hsl(262 83% 58% / 0.5);
+  background: hsl(var(--brand-green-deep) / 0.5);
 }
 
 /* Dashboard Preview Styles */
@@ -532,7 +536,7 @@
   border-radius: 16px;
   box-shadow: 
     0 4px 6px -1px rgba(0, 0, 0, 0.05),
-    0 20px 40px -15px rgba(138, 82, 235, 0.15),
+    0 20px 40px -15px hsl(var(--brand-blue) / 0.18),
     0 0 0 1px rgba(0, 0, 0, 0.03);
 }
 
@@ -545,14 +549,14 @@
 /* Testimonial Card */
 .testimonial-card {
   background: white;
-  border: 1px solid hsl(260 10% 92%);
+  border: 1px solid hsl(var(--border));
   border-radius: 16px;
   transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 .testimonial-card:hover {
-  border-color: hsl(262 83% 58% / 0.3);
-  box-shadow: 0 20px 40px -15px rgba(138, 82, 235, 0.15);
+  border-color: hsl(var(--primary) / 0.3);
+  box-shadow: 0 20px 40px -15px hsl(var(--brand-blue-deep) / 0.14);
 }
 
 /* Partner Logo Animation */
@@ -591,12 +595,12 @@
 /* Focus Ring */
 .focus-ring:focus-visible {
   outline: none;
-  box-shadow: 0 0 0 3px hsl(262 83% 58% / 0.3);
+  box-shadow: 0 0 0 3px hsl(var(--ring) / 0.3);
 }
 
 /* Pricing Card Highlight */
 .pricing-highlight {
-  background: linear-gradient(135deg, hsl(262 83% 58%) 0%, hsl(280 70% 50%) 100%);
+  background: var(--gradient-primary);
   color: white;
 }
 
@@ -604,7 +608,7 @@
   content: '';
   position: absolute;
   inset: -2px;
-  background: linear-gradient(135deg, hsl(262 83% 58%) 0%, hsl(280 70% 50%) 100%);
+  background: var(--gradient-primary);
   border-radius: inherit;
   z-index: -1;
   opacity: 0.5;

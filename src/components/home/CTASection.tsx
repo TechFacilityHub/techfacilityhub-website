@@ -7,7 +7,7 @@ const CTASection = () => {
   const { ref: sectionRef, isVisible } = useScrollAnimation({ threshold: 0.3 });
 
   return (
-    <section className="py-20 lg:py-28 bg-gradient-to-br from-primary/5 via-white to-purple-50" ref={sectionRef} id="contact">
+    <section className="py-20 lg:py-28 bg-gradient-to-br from-primary/5 via-white to-accent/10" ref={sectionRef} id="contact">
       <div className="container mx-auto px-4 lg:px-8">
         <div className={`max-w-3xl mx-auto text-center ${isVisible ? 'scroll-blur-in' : 'scroll-hidden'}`}>
           <span className="inline-block px-4 py-1.5 rounded-full bg-primary/10 text-primary text-sm font-medium mb-4">
@@ -22,9 +22,9 @@ const CTASection = () => {
           <div className="flex flex-col sm:flex-row items-center justify-center gap-4 mb-8">
             <Link to="/contact">
               <Button 
-                variant="default" 
+                variant="hero" 
                 size="lg" 
-                className="rounded-full px-8 h-14 text-base font-semibold shadow-lg hover:shadow-xl transition-all duration-300 hover:scale-105 group bg-[#1e1b4b] hover:bg-[#312e81]"
+                className="rounded-full px-8 h-14 text-base font-semibold shadow-lg hover:shadow-xl transition-all duration-300 group"
               >
                 Book a Free Demo
                 <ArrowRight className="w-5 h-5 ml-2 group-hover:translate-x-1 transition-transform" />
@@ -34,7 +34,7 @@ const CTASection = () => {
               <Button 
                 variant="outline" 
                 size="lg" 
-                className="rounded-full px-8 h-14 text-base font-semibold border-2 hover:bg-muted/50 transition-all duration-300 group"
+                className="rounded-full px-8 h-14 text-base font-semibold border-2 hover:bg-muted/50 hover:border-primary/40 transition-all duration-300 group"
               >
                 <MessageCircle className="w-5 h-5 mr-2" />
                 Talk to Our Team
