@@ -5,37 +5,43 @@ const features = [
     title: "Asset Management",
     description: "Track asset lifecycle, maintenance history, warranty, and downtime to reduce breakdowns and extend asset life.",
     highlight: "Never lose track of critical equipment",
-    image: "https://images.unsplash.com/photo-1581092160562-40aa08e78837?auto=format&fit=crop&q=80&w=600",
+    image: "/images/asset-management.webp",
   },
   {
     title: "Maintenance & Ticket Management",
     description: "Log issues instantly, assign tasks, track SLA, and ensure faster resolution with full transparency.",
     highlight: "Reduce downtime and improve response time",
-    image: "https://images.unsplash.com/photo-1581092918056-0c4c3acd3789?auto=format&fit=crop&q=80&w=600",
+    image: "/images/ticket-management.webp",
   },
   {
     title: "Housekeeping Management",
     description: "Schedule cleaning tasks, track staff performance, and maintain hygiene standards across rooms, wards, and common areas.",
     highlight: "Ensure hygiene compliance across all areas",
-    image: "https://images.unsplash.com/photo-1581578731548-c64695cc6952?auto=format&fit=crop&q=80&w=600",
+    image: "/images/house-keeping-management.webp",
   },
   {
     title: "Laundry Management",
     description: "Linen tracking by department & location. Issue, return, loss tracking with usage reports & cost control.",
     highlight: "Control losses & improve linen lifecycle",
-    image: "https://images.unsplash.com/photo-1545173168-9f1947eebb7f?auto=format&fit=crop&q=80&w=600",
+    image: "/images/laundry-management.webp",
   },
   {
     title: "Vendor & AMC Management",
     description: "Manage vendors, AMCs & CMCs. Track contract validity, renewal dates, vendor performance & SLA compliance.",
     highlight: "Stay compliant, avoid missed renewals",
-    image: "https://images.unsplash.com/photo-1450101499163-c8848c66ca85?auto=format&fit=crop&q=80&w=600",
+    image: "/images/vendor-and-contract-management.webp",
+  },
+  {
+    title: "Financial Management",
+    description: "Track budgets, expenses, and cash flow across departments with real-time financial insights and reporting.",
+    highlight: "Financial control with real-time insights",
+    image: "/images/financial-management.webp",
   },
   {
     title: "Audit & Compliance",
     description: "Digitize inspections, maintain records, and stay compliant with industry and safety standards like NABH.",
     highlight: "Simplify audits & regulatory compliance",
-    image: "https://images.unsplash.com/photo-1554224155-6726b3ff858f?auto=format&fit=crop&q=80&w=600",
+    image: "/images/checklist-management.webp",
   },
   {
     title: "Workflow Automation",
@@ -53,7 +59,7 @@ const features = [
     title: "Dashboards & Reports",
     description: "SLA performance reports, ticket & asset analytics, department-wise insights with management dashboards.",
     highlight: "Make data-driven decisions effortlessly",
-    image: "https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&q=80&w=600",
+    image: "/images/reports-and-analytics.webp",
   },
 ];
 
@@ -85,14 +91,14 @@ const FeaturesSection = () => {
                 isVisible ? `scroll-blur-in stagger-${Math.min(index + 1, 9)}` : 'scroll-hidden'
               }`}
             >
-              {/* Image */}
-              <div className="relative h-40 overflow-hidden">
-                <img 
-                  src={feature.image} 
-                  alt={feature.title}
-                  className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500"
+              {/* Image - object-contain so the module artwork is never cropped */}
+              <div className="relative aspect-[4/3] overflow-hidden bg-slate-50">
+                <img
+                  src={feature.image}
+                  alt={`${feature.title} module in TechFacilityHub`}
+                  loading="lazy"
+                  className="w-full h-full object-contain group-hover:scale-105 transition-transform duration-500"
                 />
-                <div className="absolute inset-0 bg-gradient-to-t from-black/40 to-transparent" />
               </div>
               
               {/* Content */}

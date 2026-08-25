@@ -18,7 +18,7 @@ const services = [
       "Automatic escalations & service history",
       "SLA tracking & performance reports",
     ],
-    image: "https://images.unsplash.com/photo-1581092918056-0c4c3acd3789?auto=format&fit=crop&q=80&w=800",
+    image: "/images/ticket-management.webp",
   },
   {
     title: "Asset Management",
@@ -30,7 +30,7 @@ const services = [
       "QR code tagging",
       "Asset performance analytics",
     ],
-    image: "https://images.unsplash.com/photo-1581092160562-40aa08e78837?auto=format&fit=crop&q=80&w=800",
+    image: "/images/asset-management.webp",
   },
   {
     title: "Housekeeping Management",
@@ -42,7 +42,7 @@ const services = [
       "Area-wise performance tracking",
       "Staff performance reports",
     ],
-    image: "https://images.unsplash.com/photo-1581578731548-c64695cc6952?auto=format&fit=crop&q=80&w=800",
+    image: "/images/house-keeping-management.webp",
   },
   {
     title: "Laundry Management",
@@ -54,7 +54,7 @@ const services = [
       "Inventory & delivery management",
       "Loss tracking & cost control",
     ],
-    image: "https://images.unsplash.com/photo-1545173168-9f1947eebb7f?auto=format&fit=crop&q=80&w=800",
+    image: "/images/laundry-management.webp",
   },
   {
     title: "NABH Compliance & Checklists",
@@ -67,7 +67,7 @@ const services = [
       "Biomedical equipment safety checklists",
       "Infection control & safety audits",
     ],
-    image: "https://images.unsplash.com/photo-1519494026892-80bbd2d6fd0d?auto=format&fit=crop&q=80&w=800",
+    image: "/images/checklist-management.webp",
   },
   {
     title: "Workflow & SOP Automation",
@@ -91,7 +91,19 @@ const services = [
       "Performance rating system",
       "AMC & CMC management",
     ],
-    image: "https://images.unsplash.com/photo-1450101499163-c8848c66ca85?auto=format&fit=crop&q=80&w=800",
+    image: "/images/vendor-and-contract-management.webp",
+  },
+  {
+    title: "Financial Management",
+    description:
+      "Budget tracking, expense control, and cash flow visibility across every department in real time.",
+    features: [
+      "Budget vs actual tracking by department",
+      "Expense categorisation & approvals",
+      "Purchase & invoice management",
+      "Cash flow dashboards & financial reports",
+    ],
+    image: "/images/financial-management.webp",
   },
   {
     title: "Compliance & Audit Management",
@@ -127,12 +139,14 @@ const services = [
       "Department-wise insights",
       "Management dashboards",
     ],
-    image: "https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&q=80&w=800",
+    image: "/images/reports-and-analytics.webp",
   },
 ];
 
 const Services = () => {
-  const { ref: servicesRef, isVisible: servicesVisible } = useScrollAnimation({ threshold: 0.1 });
+  // threshold must stay 0 here: this section is very tall, and a fractional
+  // threshold would need more of it on screen than the viewport can show.
+  const { ref: servicesRef, isVisible: servicesVisible } = useScrollAnimation({ threshold: 0 });
 
   return (
     <Layout>
@@ -185,13 +199,13 @@ const Services = () => {
                 <div className="lg:w-1/2">
                   <div className="relative group">
                     <div className="absolute -inset-4 bg-gradient-to-r from-primary/20 to-accent/20 rounded-3xl blur-xl opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
-                    <div className="relative rounded-2xl overflow-hidden shadow-2xl">
+                    <div className="relative rounded-2xl overflow-hidden shadow-2xl bg-slate-50 aspect-[4/3] max-h-[400px]">
                       <img
                         src={service.image}
-                        alt={service.title}
-                        className="w-full h-72 lg:h-80 object-cover group-hover:scale-105 transition-transform duration-500"
+                        alt={`${service.title} module in TechFacilityHub`}
+                        loading="lazy"
+                        className="w-full h-full object-contain group-hover:scale-105 transition-transform duration-500"
                       />
-                      <div className="absolute inset-0 bg-gradient-to-t from-black/30 to-transparent"></div>
                     </div>
                   </div>
                 </div>
